@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎬 TikTok Shop → Veo3 Video Generator | ฟรี 100%</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="สร้างวิดีโอรีวิว TikTok Shop อัตโนมัติด้วย AI ฟรี 100% ไม่มีค่าใช้จ่าย ใช้ Google Veo3 สร้างวิดีโอคุณภาพสูง">
+    <meta name="keywords" content="TikTok, Veo3, AI Video, Video Generator, TikTok Shop, ขายของออนไลน์, สร้างวิดีโอฟรี">
+    <meta name="author" content="TikTok Veo3 Generator">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="TikTok Shop → Veo3 Video Generator | ฟรี 100%">
+    <meta property="og:description" content="สร้างวิดีโอรีวิว TikTok Shop อัตโนมัติด้วย AI ฟรี 100%">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/og-image.png">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎬</text></svg>">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --tiktok-red: #fe2c55;
+            --tiktok-cyan: #25f4ee;
+            --tiktok-black: #010101;
+            --success: #34a853;
+            --warning: #fbbc05;
+            --google-blue: #4285f4;
+            --dark: #0d1117;
+            --darker: #010409;
+            --card: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--darker);
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(254, 44, 85, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(37, 244, 238, 0.15) 0%, transparent 40%),
+                linear-gradient(135deg, #010409 0%, #0d1117 50%, #1a1a2e 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Navigation */
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 20px;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .nav-logo-icon {
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 8px 16px;
+            border-radius: 20px;
+        }
+
+        .nav-link:hover {
+            color: white;
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            margin-bottom: 40px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--success), #0d8a6c);
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(52, 168, 83, 0.4); }
+            50% { transform: scale(1.02); box-shadow: 0 0 30px 10px rgba(52, 168, 83, 0.2); }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--tiktok-cyan), #ffffff, var(--tiktok-red));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.7);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+
+        .hero-flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .flow-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.05);
+            padding: 15px 25px;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .flow-item .icon {
+            font-size: 1.8rem;
+        }
+
+        .flow-item .text {
+            font-weight: 600;
+        }
+
+        .flow-arrow {
+            font-size: 1.5rem;
+            color: var(--tiktok-cyan);
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 18px 40px;
+            border-radius: 50px;
+            border: none;
+            font-family: inherit;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--tiktok-red), var(--tiktok-cyan));
+            color: white;
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 20px 40px rgba(254, 44, 85, 0.4);
+        }
+
+        /* Features Grid */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .feature-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--tiktok-cyan);
+            background: rgba(255,255,255,0.05);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .feature-desc {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Main App Section */
+        .app-section {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 32px;
+            padding: 40px;
+            margin-bottom: 60px;
+        }
+
+        .app-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .app-header h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .app-header p {
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 14px 28px;
+            background: rgba(255,255,255,0.03);
+            border: 2px solid var(--border);
+            border-radius: 50px;
+            color: rgba(255,255,255,0.7);
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--tiktok-cyan);
+            color: white;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, rgba(254,44,85,0.2), rgba(37,244,238,0.2));
+            border-color: var(--tiktok-red);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Form Grid */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-section {
+            background: rgba(0,0,0,0.2);
+            border-radius: 24px;
+            padding: 30px;
+        }
+
+        .form-section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--tiktok-cyan);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid var(--border);
+            border-radius: 14px;
+            background: rgba(0,0,0,0.3);
+            color: white;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--tiktok-red);
+            background: rgba(0,0,0,0.4);
+        }
+
+        .form-input::placeholder, .form-textarea::placeholder {
+            color: rgba(255,255,255,0.3);
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        /* Style Grid */
+        .style-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .style-btn {
+            padding: 18px;
+            background: rgba(255,255,255,0.03);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            text-align: left;
+        }
+
+        .style-btn:hover {
+            border-color: var(--tiktok-cyan);
+            background: rgba(37,244,238,0.05);
+        }
+
+        .style-btn.selected {
+            border-color: var(--tiktok-red);
+            background: linear-gradient(135deg, rgba(254,44,85,0.15), rgba(37,244,238,0.1));
+        }
+
+        .style-btn .emoji {
+            font-size: 1.8rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .style-btn .name {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .style-btn .desc {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.5);
+            margin-top: 4px;
+        }
+
+        /* Generate Button */
+        .generate-section {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .generate-btn {
+            width: 100%;
+            max-width: 500px;
+            padding: 22px 40px;
+            background: linear-gradient(135deg, var(--tiktok-red), var(--tiktok-cyan));
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .generate-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .generate-btn:hover::before {
+            left: 100%;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 25px 50px rgba(254, 44, 85, 0.5);
+        }
+
+        .cost-tag {
+            background: rgba(255,255,255,0.2);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+        }
+
+        /* Results Section */
+        .results-section {
+            display: none;
+            margin-top: 40px;
+        }
+
+        .results-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .results-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .results-badge {
+            background: var(--success);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .quick-btn {
+            flex: 1;
+            min-width: 200px;
+            padding: 18px 24px;
+            border-radius: 16px;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .quick-btn.green {
+            background: linear-gradient(135deg, var(--success), #0d8a6c);
+            color: white;
+        }
+
+        .quick-btn.blue {
+            background: linear-gradient(135deg, var(--google-blue), #1a73e8);
+            color: white;
+        }
+
+        .quick-btn.purple {
+            background: linear-gradient(135deg, #9333ea, #7c3aed);
+            color: white;
+        }
+
+        .quick-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        /* Scene Cards */
+        .scene-card {
+            background: linear-gradient(135deg, rgba(254,44,85,0.08), rgba(37,244,238,0.04));
+            border-radius: 24px;
+            padding: 28px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .scene-card:hover {
+            border-color: rgba(254,44,85,0.3);
+        }
+
+        .scene-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .scene-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .scene-badge {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--tiktok-red), var(--tiktok-cyan));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.3rem;
+        }
+
+        .scene-title {
+            font-weight: 700;
+            font-size: 1.15rem;
+        }
+
+        .scene-subtitle {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .scene-duration {
+            background: rgba(37,244,238,0.15);
+            color: var(--tiktok-cyan);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .prompt-box {
+            background: rgba(0,0,0,0.4);
+            border-radius: 16px;
+            padding: 20px;
+            margin: 15px 0;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            border-left: 4px solid var(--tiktok-cyan);
+            position: relative;
+        }
+
+        .prompt-label {
+            position: absolute;
+            top: -12px;
+            left: 16px;
+            background: var(--tiktok-cyan);
+            color: black;
+            padding: 4px 14px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .prompt-box.audio {
+            border-left-color: var(--tiktok-red);
+        }
+
+        .prompt-box.audio .prompt-label {
+            background: var(--tiktok-red);
+            color: white;
+        }
+
+        .scene-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+
+        .action-btn {
+            padding: 12px 24px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .btn-copy {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-copy:hover {
+            background: #2d8a47;
+        }
+
+        .btn-copy.copied {
+            background: var(--google-blue);
+        }
+
+        .btn-veo {
+            background: linear-gradient(135deg, var(--google-blue), #ea4335);
+            color: white;
+        }
+
+        .btn-speak {
+            background: var(--tiktok-cyan);
+            color: black;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Voice Section */
+        .voice-section {
+            background: rgba(37,244,238,0.08);
+            border: 1px solid rgba(37,244,238,0.3);
+            border-radius: 24px;
+            padding: 28px;
+            margin-top: 30px;
+        }
+
+        .voice-section h3 {
+            color: var(--tiktok-cyan);
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.2rem;
+        }
+
+        .script-box {
+            background: rgba(0,0,0,0.35);
+            border-radius: 16px;
+            padding: 24px;
+            white-space: pre-line;
+            line-height: 2;
+            font-size: 1.05rem;
+            margin-bottom: 20px;
+        }
+
+        /* Workflow Section */
+        .workflow-section {
+            background: rgba(251,188,5,0.08);
+            border: 1px solid rgba(251,188,5,0.3);
+            border-radius: 24px;
+            padding: 28px;
+            margin-top: 30px;
+        }
+
+        .workflow-section h3 {
+            color: var(--warning);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.2rem;
+        }
+
+        .workflow-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .workflow-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .step-num {
+            width: 32px;
+            height: 32px;
+            min-width: 32px;
+            background: var(--warning);
+            color: black;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.9rem;
+        }
+
+        .step-text {
+            color: rgba(255,255,255,0.85);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .step-text strong {
+            color: white;
+        }
+
+        /* Extension Section */
+        .extension-section {
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .extension-section h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .extension-section p {
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 30px;
+        }
+
+        .extension-download {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: linear-gradient(135deg, var(--tiktok-red), var(--tiktok-cyan));
+            padding: 20px 40px;
+            border-radius: 20px;
+            text-decoration: none;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .extension-download:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(254,44,85,0.4);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: white;
+        }
+
+        .footer-credit {
+            color: rgba(255,255,255,0.4);
+            font-size: 0.9rem;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--success);
+            color: white;
+            padding: 18px 36px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero-flow {
+                flex-direction: column;
+            }
+
+            .flow-arrow {
+                transform: rotate(90deg);
+            }
+
+            .style-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-actions {
+                flex-direction: column;
+            }
+
+            .quick-btn {
+                width: 100%;
+            }
+
+            .scene-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .scene-actions {
+                flex-direction: column;
+            }
+
+            .action-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="nav">
+            <div class="nav-logo">
+                <span class="nav-logo-icon">🎬</span>
+                <span>TikTok → Veo3</span>
+            </div>
+            <div class="nav-links">
+                <a href="#generator" class="nav-link">🚀 เริ่มสร้าง</a>
+                <a href="#extension" class="nav-link">📦 Extension</a>
+                <a href="https://labs.google/fx/tools/video-fx" target="_blank" class="nav-link">🎬 Veo3</a>
+                <a href="https://github.com" target="_blank" class="nav-link">⭐ GitHub</a>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <header class="hero">
+            <div class="hero-badge">
+                <span>💰</span>
+                <span>ฟรี 100% ไม่มีค่าใช้จ่าย!</span>
+            </div>
+
+            <h1>TikTok Shop → Veo3<br>Video Generator</h1>
+
+            <p class="hero-subtitle">
+                สร้างวิดีโอรีวิวสินค้า TikTok Shop อัตโนมัติด้วย AI 
+                ขายปังๆ ได้ทุกวัน ฟรีตลอดชีพ!
+            </p>
+
+            <div class="hero-flow">
+                <div class="flow-item">
+                    <span class="icon">🛒</span>
+                    <span class="text">TikTok Shop</span>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-item">
+                    <span class="icon">🤖</span>
+                    <span class="text">AI Prompt</span>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-item">
+                    <span class="icon">🎬</span>
+                    <span class="text">Veo3 Video</span>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-item">
+                    <span class="icon">💰</span>
+                    <span class="text">ขายปัง!</span>
+                </div>
+            </div>
+
+            <div class="hero-cta">
+                <a href="#generator" class="btn btn-primary">
+                    <span>🚀</span>
+                    เริ่มสร้างวิดีโอฟรี
+                </a>
+                <a href="https://labs.google/fx/tools/video-fx" target="_blank" class="btn btn-secondary">
+                    <span>🎬</span>
+                    เปิด Veo3
+                </a>
+            </div>
+        </header>
+
+        <!-- Features Grid -->
+        <section class="features">
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <div class="feature-title">ฟรี 100%</div>
+                <div class="feature-desc">ไม่มีค่าใช้จ่ายใดๆ ทั้งสิ้น ใช้ได้ไม่จำกัด ตลอดชีพ!</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <div class="feature-title">เร็วมาก</div>
+                <div class="feature-desc">สร้าง Prompt 3 ฉากได้ใน 5 วินาที พร้อมใช้งานทันที</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎬</div>
+                <div class="feature-title">3 ฉากต่อเนื่อง</div>
+                <div class="feature-desc">Hook → Product → CTA ครบสูตรวิดีโอขายของ</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎙️</div>
+                <div class="feature-title">สคริปต์พากย์</div>
+                <div class="feature-desc">พร้อมสคริปต์ภาษาไทย และ TTS ฟังเสียงได้เลย</div>
+            </div>
+        </section>
+
+        <!-- Main App Section -->
+        <section class="app-section" id="generator">
+            <div class="app-header">
+                <h2>
+                    <span>🎬</span>
+                    สร้างวิดีโอ TikTok Shop
+                </h2>
+                <p>กรอกข้อมูลสินค้า แล้วกดสร้าง Prompt สำหรับ Veo3</p>
+            </div>
+
+            <!-- Form Grid -->
+            <div class="form-grid">
+                <!-- Left: Product Info -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <span>📦</span>
+                        ข้อมูลสินค้า
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">ชื่อสินค้า *</label>
+                        <input type="text" class="form-input" id="productName" 
+                               placeholder="เช่น เซรั่มวิตามินซี หน้าใส ลดสิว">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">ราคา</label>
+                        <input type="text" class="form-input" id="productPrice" 
+                               placeholder="เช่น ฿299 หรือ ลด 50% เหลือ ฿149">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">ยอดขาย / รีวิว</label>
+                        <input type="text" class="form-input" id="productStats" 
+                               placeholder="เช่น ขายแล้ว 10K+ ⭐ 4.9">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">จุดเด่นสินค้า</label>
+                        <textarea class="form-textarea" id="productUSP" 
+                                  placeholder="เช่น ลดสิว 90%, ผิวใส, ส่งฟรี, ของแท้ 100%"></textarea>
+                    </div>
+                </div>
+
+                <!-- Right: Style Selection -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <span>🎨</span>
+                        สไตล์วิดีโอ
+                    </div>
+
+                    <div class="style-grid">
+                        <button class="style-btn selected" data-style="viral">
+                            <span class="emoji">🔥</span>
+                            <span class="name">TikTok Viral</span>
+                            <span class="desc">เทรนด์ สะดุดตา ไวรัล</span>
+                        </button>
+                        <button class="style-btn" data-style="review">
+                            <span class="emoji">⭐</span>
+                            <span class="name">Review Style</span>
+                            <span class="desc">รีวิวจริง น่าเชื่อถือ</span>
+                        </button>
+                        <button class="style-btn" data-style="unbox">
+                            <span class="emoji">📦</span>
+                            <span class="name">Unboxing</span>
+                            <span class="desc">แกะกล่อง ตื่นเต้น</span>
+                        </button>
+                        <button class="style-btn" data-style="asmr">
+                            <span class="emoji">🎧</span>
+                            <span class="name">ASMR/Aesthetic</span>
+                            <span class="desc">เสียงเพราะ น่าพอใจ</span>
+                        </button>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 25px;">
+                        <label class="form-label">ประเภทสินค้า</label>
+                        <select class="form-input" id="productCategory">
+                            <option value="general">ทั่วไป</option>
+                            <option value="skincare">สกินแคร์ / ความงาม</option>
+                            <option value="fashion">แฟชั่น / เสื้อผ้า</option>
+                            <option value="food">อาหาร / เครื่องดื่ม</option>
+                            <option value="tech">เทคโนโลยี / แก็ดเจ็ต</option>
+                            <option value="home">ของใช้ในบ้าน</option>
+                            <option value="health">สุขภาพ / อาหารเสริม</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Generate Button -->
+            <div class="generate-section">
+                <button class="generate-btn" id="generateBtn">
+                    <span>🚀</span>
+                    สร้าง Video Prompts
+                    <span class="cost-tag">💰 ฟรี!</span>
+                </button>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section" id="resultsSection">
+                <div class="results-header">
+                    <div class="results-title">
+                        <span>🎬</span>
+                        Video Prompts พร้อมใช้!
+                        <span class="results-badge">3 ฉาก</span>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <button class="quick-btn green" id="copyAllBtn">
+                        <span>📋</span> Copy ทั้งหมด
+                    </button>
+                    <button class="quick-btn blue" id="openVeoBtn">
+                        <span>🎬</span> เปิด Veo3 VideoFX
+                    </button>
+                    <button class="quick-btn purple" onclick="window.open('https://www.capcut.com', '_blank')">
+                        <span>✂️</span> CapCut
+                    </button>
+                </div>
+
+                <!-- Scenes Container -->
+                <div id="scenesContainer"></div>
+
+                <!-- Voice Section -->
+                <div class="voice-section">
+                    <h3>
+                        <span>🎙️</span>
+                        สคริปต์พากย์เสียงภาษาไทย
+                    </h3>
+                    <div class="script-box" id="scriptBox"></div>
+                    <div class="scene-actions">
+                        <button class="action-btn btn-copy" id="copyScriptBtn">
+                            <span>📋</span> Copy สคริปต์
+                        </button>
+                        <button class="action-btn btn-speak" id="speakBtn">
+                            <span>🔊</span> ฟังเสียง (TTS ฟรี)
+                        </button>
+                        <button class="action-btn btn-veo" onclick="window.open('https://elevenlabs.io', '_blank')">
+                            <span>🎤</span> ElevenLabs
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Workflow Section -->
+                <div class="workflow-section">
+                    <h3>
+                        <span>📖</span>
+                        วิธีสร้างวิดีโอ
+                    </h3>
+                    <div class="workflow-steps">
+                        <div class="workflow-step">
+                            <div class="step-num">1</div>
+                            <div class="step-text">กด <strong>"Copy ทั้งหมด"</strong> หรือ Copy ทีละฉาก</div>
+                        </div>
+                        <div class="workflow-step">
+                            <div class="step-num">2</div>
+                            <div class="step-text">กด <strong>"เปิด Veo3"</strong> → Login ด้วย Google Account</div>
+                        </div>
+                        <div class="workflow-step">
+                            <div class="step-num">3</div>
+                            <div class="step-text">วาง <strong>Prompt ฉาก 1</strong> → กด Generate → รอ 1-2 นาที</div>
+                        </div>
+                        <div class="workflow-step">
+                            <div class="step-num">4</div>
+                            <div class="step-text">กด <strong>"Extend"</strong> ที่วิดีโอ → วาง Prompt ฉาก 2, 3</div>
+                        </div>
+                        <div class="workflow-step">
+                            <div class="step-num">5</div>
+                            <div class="step-text">Download วิดีโอ → เพิ่มเสียงใน <strong>CapCut</strong> → อัพ TikTok! 🎉</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Extension Section -->
+        <section class="extension-section" id="extension">
+            <h2>📦 Chrome Extension</h2>
+            <p>ติดตั้ง Extension เพื่อดึงข้อมูลจาก TikTok Shop อัตโนมัติ!</p>
+            <a href="extension/extension.zip" download class="extension-download">
+                <span>⬇️</span>
+                ดาวน์โหลด Extension
+            </a>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-links">
+                <a href="https://labs.google/fx/tools/video-fx" target="_blank" class="footer-link">
+                    <span>🎬</span> Veo3 VideoFX
+                </a>
+                <a href="https://www.capcut.com" target="_blank" class="footer-link">
+                    <span>✂️</span> CapCut
+                </a>
+                <a href="https://elevenlabs.io" target="_blank" class="footer-link">
+                    <span>🎤</span> ElevenLabs
+                </a>
+                <a href="https://shop.tiktok.com" target="_blank" class="footer-link">
+                    <span>🛒</span> TikTok Shop
+                </a>
+            </div>
+            <div class="footer-credit">
+                Made with ❤️ for TikTok Sellers | 100% Free Forever
+            </div>
+        </footer>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- JavaScript -->
+    <script>
+        // ===== STATE =====
+        let state = {
+            style: 'viral',
+            generatedPrompts: null
+        };
+
+        // ===== STYLE TEMPLATES (ฟรี ไม่ต้องใช้ API) =====
+        const styleTemplates = {
+            viral: {
+                name: 'TikTok Viral',
+                scenes: [
+                    {
+                        title: '🎯 Hook ดึงความสนใจ',
+                        duration: '3-4 วินาที',
+                        video: (d) => `TikTok viral style hook, dramatic close-up of ${d.name}, eye-catching first frame, fast zoom effect, trendy Gen-Z aesthetic, vertical 9:16 format, neon glow accents, attention-grabbing opening, cinematic quality, 4K`,
+                        audio: 'Trending TikTok sound, dramatic bass drop, viral hook audio, attention-grabbing beat',
+                        script: (d) => `ใครยังไม่รู้จักตัวนี้ ต้องดูเลย! 🔥`
+                    },
+                    {
+                        title: '✨ โชว์สินค้า',
+                        duration: '4-5 วินาที',
+                        video: (d) => `Product showcase of ${d.name}, elegant rotating view, satisfying visual, premium lighting, showing texture and details, floating product effect, soft shadows, ${d.category} aesthetic, clean background, 4K quality`,
+                        audio: 'Upbeat trendy music, satisfying swoosh sounds, premium feel audio aesthetic',
+                        script: (d) => `${d.name} ${d.price || 'ราคาดีมาก'} ${d.stats || ''} ${d.usp ? '• ' + d.usp.split(',')[0] : ''}`
+                    },
+                    {
+                        title: '🛒 Call to Action',
+                        duration: '3-4 วินาที',
+                        video: (d) => `Excited person showing ${d.name} with satisfaction, happy customer reaction, thumbs up gesture, bright positive energy, unboxing joy moment, TikTok style ending with call to action, 4K quality`,
+                        audio: 'Triumphant ending music, success sound effect, satisfying conclusion audio',
+                        script: (d) => `กดตะกร้าเลยยย! 🛒 ก่อนหมด! ส่งฟรี! 🚀`
+                    }
+                ]
+            },
+            review: {
+                name: 'Review Style',
+                scenes: [
+                    {
+                        title: '🤔 ปัญหาที่เจอ',
+                        duration: '3-4 วินาที',
+                        video: (d) => `Relatable problem scene, person looking concerned at mirror or product, before using ${d.name}, authentic real-life home setting, soft natural lighting, testimonial style opening, 4K`,
+                        audio: 'Contemplative background music, realistic ambient sounds, relatable mood',
+                        script: (d) => `ก่อนหน้านี้มีปัญหามาก... จนมาเจอตัวนี้!`
+                    },
+                    {
+                        title: '📦 รีวิวสินค้า',
+                        duration: '5-6 วินาที',
+                        video: (d) => `Honest product review of ${d.name}, close-up showing real details, authentic demonstration of usage, natural home setting, trustworthy reviewer style, ${d.category} product showcase, 4K`,
+                        audio: 'Friendly background music, honest authentic review audio aesthetic',
+                        script: (d) => `${d.name} ใช้จริงมา ${d.price || ''} ${d.usp || 'ดีมากจริงๆ'}`
+                    },
+                    {
+                        title: '👍 ผลลัพธ์จริง',
+                        duration: '3-4 วินาที',
+                        video: (d) => `Amazing transformation result after using ${d.name}, happy satisfied customer showing real results, before-after comparison feeling, genuine grateful smile, recommendation ending, 4K`,
+                        audio: 'Uplifting positive music, satisfaction audio, happy genuine ending',
+                        script: (d) => `แนะนำเลย! ${d.stats || 'คนซื้อเยอะมาก'} กดสั่งได้เลย! 💯`
+                    }
+                ]
+            },
+            unbox: {
+                name: 'Unboxing',
+                scenes: [
+                    {
+                        title: '📦 กล่องมาถึง',
+                        duration: '3-4 วินาที',
+                        video: (d) => `Exciting package arrival scene, hands holding delivery box with anticipation, unboxing setup on clean desk, ASMR style package presentation, building excitement, 4K`,
+                        audio: 'Anticipation building music, package rustling ASMR sounds, excitement audio',
+                        script: (d) => `มาแล้วววว! รอมานาน! 📦✨`
+                    },
+                    {
+                        title: '🎁 แกะกล่อง',
+                        duration: '5-6 วินาที',
+                        video: (d) => `Satisfying unboxing of ${d.name}, dramatic product reveal moment, hands carefully opening packaging, showing premium packaging details, ASMR unboxing experience, 4K`,
+                        audio: 'Satisfying unboxing sounds, paper rustling ASMR, reveal music crescendo',
+                        script: (d) => `${d.name} แพ็คมาดีมาก! ${d.price || ''} คุ้มสุดๆ!`
+                    },
+                    {
+                        title: '😍 First Impression',
+                        duration: '3-4 วินาที',
+                        video: (d) => `Genuine first impression reaction to ${d.name}, excited surprised face, holding product proudly, happy recommendation gesture, call to action ending, 4K`,
+                        audio: 'Excited reveal music, wow reaction sounds, triumphant ending',
+                        script: (d) => `ปังมาก! ${d.usp || 'ต้องมี!'} ไปสั่งเลย! 🛒🔥`
+                    }
+                ]
+            },
+            asmr: {
+                name: 'ASMR/Aesthetic',
+                scenes: [
+                    {
+                        title: '🌙 Aesthetic Setup',
+                        duration: '3-4 วินาที',
+                        video: (d) => `Aesthetic setup scene, soft warm golden hour lighting, minimalist clean background, ${d.name} placed artistically, calming visual composition, pastel dreamy tones, slow motion, 4K`,
+                        audio: 'Soft ambient lo-fi music, gentle ASMR sounds, calming peaceful audio',
+                        script: (d) => `✨ มาดูกัน...`
+                    },
+                    {
+                        title: '✨ Satisfying Details',
+                        duration: '5-6 วินาที',
+                        video: (d) => `ASMR extreme close-up of ${d.name}, satisfying texture shots, slow motion detail reveals, gentle hands touching product gracefully, premium aesthetic photography, soft bokeh background, 4K`,
+                        audio: 'Pure ASMR sounds, satisfying texture sounds, gentle tapping, whisper aesthetic',
+                        script: (d) => `${d.name}... ${d.price || 'ราคาน่ารัก'} ${d.usp ? d.usp.split(',')[0] : ''}`
+                    },
+                    {
+                        title: '💫 Dreamy Ending',
+                        duration: '3-4 วินาที',
+                        video: (d) => `Dreamy aesthetic ending with ${d.name}, soft ethereal glow effect, peaceful satisfied moment, floating sparkles overlay, gentle fade to white, calming conclusion, 4K`,
+                        audio: 'Peaceful ending music, soft wind chimes, satisfying gentle conclusion audio',
+                        script: (d) => `ลิงก์อยู่ในโปรไฟล์นะ 🤍 ${d.stats || ''}`
+                    }
+                ]
+            }
+        };
+
+        // ===== DOM ELEMENTS =====
+        const generateBtn = document.getElementById('generateBtn');
+        const resultsSection = document.getElementById('resultsSection');
+        const scenesContainer = document.getElementById('scenesContainer');
+        const scriptBox = document.getElementById('scriptBox');
+        const toast = document.getElementById('toast');
+
+        // ===== EVENT LISTENERS =====
+
+        // Style Selection
+        document.querySelectorAll('.style-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.style-btn').forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                state.style = btn.dataset.style;
+            });
+        });
+
+        // Generate Button
+        generateBtn.addEventListener('click', generatePrompts);
+
+        // Quick Actions
+        document.getElementById('copyAllBtn').addEventListener('click', copyAllPrompts);
+        document.getElementById('openVeoBtn').addEventListener('click', openVeo3);
+        document.getElementById('copyScriptBtn').addEventListener('click', () => copyText(scriptBox.textContent, 'สคริปต์'));
+        document.getElementById('speakBtn').addEventListener('click', speakScript);
+
+        // ===== FUNCTIONS =====
+
+        function generatePrompts() {
+            const data = {
+                name: document.getElementById('productName').value || 'สินค้าดี',
+                price: document.getElementById('productPrice').value,
+                stats: document.getElementById('productStats').value,
+                usp: document.getElementById('productUSP').value,
+                category: document.getElementById('productCategory').value
+            };
+
+            const template = styleTemplates[state.style];
+            const scenes = template.scenes.map((scene, index) => ({
+                num: index + 1,
+                title: scene.title,
+                duration: scene.duration,
+                videoPrompt: scene.video(data),
+                audioPrompt: scene.audio,
+                thaiScript: scene.script(data)
+            }));
+
+            state.generatedPrompts = { data, scenes, style: template.name };
+            renderResults(scenes);
+            
+            resultsSection.classList.add('active');
+            resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            
+            showToast('✅ สร้าง Prompt สำเร็จ!');
+        }
+
+        function renderResults(scenes) {
+            scenesContainer.innerHTML = scenes.map(s => `
+                <div class="scene-card">
+                    <div class="scene-header">
+                        <div class="scene-info">
+                            <div class="scene-badge">${s.num}</div>
+                            <div>
+                                <div class="scene-title">${s.title}</div>
+                                <div class="scene-subtitle">ฉากที่ ${s.num} • ${state.generatedPrompts.style}</div>
+                            </div>
+                        </div>
+                        <span class="scene-duration">⏱️ ${s.duration}</span>
+                    </div>
+                    
+                    <div class="prompt-box">
+                        <span class="prompt-label">🎬 Video Prompt</span>
+                        <div id="video-prompt-${s.num}">${s.videoPrompt}</div>
+                    </div>
+                    
+                    <div class="prompt-box audio">
+                        <span class="prompt-label">🔊 Audio</span>
+                        ${s.audioPrompt}
+                    </div>
+                    
+                    <div class="scene-actions">
+                        <button class="action-btn btn-copy" onclick="copyScenePrompt(${s.num})">
+                            <span>📋</span> Copy Prompt
+                        </button>
+                        <button class="action-btn btn-veo" onclick="openVeo3WithPrompt(${s.num})">
+                            <span>🎬</span> เปิด Veo3
+                        </button>
+                        <button class="action-btn btn-speak" onclick="speakScene(${s.num})">
+                            <span>🔊</span> ฟังสคริปต์
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Update script box
+            const fullScript = scenes.map(s => `[ฉาก ${s.num}] ${s.thaiScript}`).join('\n\n');
+            scriptBox.textContent = fullScript;
+        }
+
+        function copyScenePrompt(sceneNum) {
+            const scene = state.generatedPrompts.scenes.find(s => s.num === sceneNum);
+            if (scene) {
+                navigator.clipboard.writeText(scene.videoPrompt);
+                showToast(`✅ Copy Prompt ฉาก ${sceneNum} สำเร็จ!`);
+            }
+        }
+
+        function copyAllPrompts() {
+            const { data, scenes, style } = state.generatedPrompts;
+            const text = `🎬 TIKTOK VIDEO PROMPTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📦 สินค้า: ${data.name}
+💰 ราคา: ${data.price || '-'}
+🎨 สไตล์: ${style}
+━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+${scenes.map(s => `
+═══════════════════════════════
+ฉากที่ ${s.num}: ${s.title}
+⏱️ ${s.duration}
+═══════════════════════════════
+
+🎬 VIDEO PROMPT:
+${s.videoPrompt}
+
+🔊 AUDIO:
+${s.audioPrompt}
+
+🎙️ THAI SCRIPT:
+${s.thaiScript}
+`).join('\n')}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📖 วิธีใช้:
+1. เปิด Veo3: https://labs.google/fx/tools/video-fx
+2. วาง Prompt ฉาก 1 → Generate
+3. กด Extend → ทำฉาก 2, 3
+4. เพิ่มเสียง → CapCut → อัพ TikTok!
+━━━━━━━━━━━━━━━━━━━━━━━━━━━
+`;
+            navigator.clipboard.writeText(text);
+            showToast('✅ Copy ทั้งหมดสำเร็จ!');
+        }
+
+        function openVeo3() {
+            if (state.generatedPrompts) {
+                const firstPrompt = state.generatedPrompts.scenes[0].videoPrompt;
+                navigator.clipboard.writeText(firstPrompt);
+                showToast('✅ Copy Prompt ฉาก 1 แล้ว! กำลังเปิด Veo3...');
+            }
+            setTimeout(() => {
+                window.open('https://labs.google/fx/tools/video-fx', '_blank');
+            }, 500);
+        }
+
+        function openVeo3WithPrompt(sceneNum) {
+            const scene = state.generatedPrompts.scenes.find(s => s.num === sceneNum);
+            if (scene) {
+                navigator.clipboard.writeText(scene.videoPrompt);
+                showToast(`✅ Copy Prompt ฉาก ${sceneNum} แล้ว!`);
+                setTimeout(() => {
+                    window.open('https://labs.google/fx/tools/video-fx', '_blank');
+                }, 500);
+            }
+        }
+
+        function speakScript() {
+            if (!state.generatedPrompts) return;
+            const text = state.generatedPrompts.scenes.map(s => s.thaiScript).join(' ');
+            speak(text);
+        }
+
+        function speakScene(sceneNum) {
+            const scene = state.generatedPrompts.scenes.find(s => s.num === sceneNum);
+            if (scene) {
+                speak(scene.thaiScript);
+            }
+        }
+
+        function speak(text) {
+            speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'th-TH';
+            utterance.rate = 0.9;
+            utterance.pitch = 1;
+            speechSynthesis.speak(utterance);
+            showToast('🔊 กำลังเล่นเสียง...');
+        }
+
+        function copyText(text, label) {
+            navigator.clipboard.writeText(text);
+            showToast(`✅ Copy ${label} สำเร็จ!`);
+        }
+
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // ===== SMOOTH SCROLL =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
